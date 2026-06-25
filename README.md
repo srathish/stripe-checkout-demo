@@ -6,6 +6,8 @@ This is the canonical sales-engineer artifact: *"I was curious about your platfo
 
 Node.js + the official `stripe` SDK. One dependency.
 
+![Stripe Checkout demo — the Acme Pro pricing card with a "Subscribe with Stripe" button and a test-mode note for the 4242 test card](docs/screenshot.png)
+
 ---
 
 ## Quick start
