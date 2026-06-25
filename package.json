@@ -1,0 +1,25 @@
+{
+  "name": "stripe-checkout-demo",
+  "version": "1.0.0",
+  "description": "A live Stripe Checkout + webhooks integration demo — the canonical sales-engineer 'I built it against your API' artifact. Fork it for any vendor.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "keywords": [
+    "sales-engineering",
+    "presales",
+    "stripe",
+    "checkout",
+    "webhooks",
+    "api-integration",
+    "demo"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "stripe": "^17.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

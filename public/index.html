@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Acme Pro — Checkout Demo</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center;
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #1b2740, #0f1115); color: #e7e9ee; }
+    .card { background: #171a21; border: 1px solid #242833; border-radius: 16px; padding: 2.5rem; width: 360px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.4); }
+    h1 { margin: 0 0 .25rem; font-size: 1.4rem; }
+    .price { font-size: 2.4rem; font-weight: 700; margin: 1rem 0 .25rem; }
+    .price span { font-size: 1rem; font-weight: 400; color: #8b90a0; }
+    ul { text-align: left; color: #b8bdca; padding-left: 1.2rem; margin: 1.25rem 0 1.5rem; }
+    button { width: 100%; background: #635bff; color: #fff; border: 0; border-radius: 10px; padding: .85rem; font: inherit; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    .note { color: #8b90a0; font-size: .8rem; margin-top: 1rem; }
+    .err { color: #f87171; font-size: .85rem; margin-top: .75rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Acme Pro</h1>
+    <div class="price">$499<span>/year</span></div>
+    <ul>
+      <li>Unlimited projects</li>
+      <li>SSO &amp; audit logs</li>
+      <li>Priority support</li>
+    </ul>
+    <button id="buy">Subscribe with Stripe</button>
+    <div id="msg" class="err"></div>
+    <div class="note">Test mode — use card <code>4242 4242 4242 4242</code>, any future date / CVC.</div>
+  </div>
+
+  <script>
+    const btn = document.getElementById('buy');
+    const msg = document.getElementById('msg');
+    btn.addEventListener('click', async () => {
+      btn.disabled = true; msg.textContent = '';
+      try {
+        const res = await fetch('/create-checkout-session', { method: 'POST' });
+        const data = await res.json();
+        if (data.url) { window.location = data.url; return; }
+        msg.textContent = data.message || data.error || 'Could not start checkout.';
+      } catch (e) { msg.textContent = e.message; }
+      btn.disabled = false;
+    });
+  </script>
+</body>
+</html>
